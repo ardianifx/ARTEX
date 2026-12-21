@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>ARTEX Business — Client portal</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/portal.css"><script type="module" src="/portal.mjs"></script></head>
+<body>
+<div class="shell">
+<aside><div class="brand"><span class="brand-mark">A<span>.</span></span><div>ARTEX <small>BUSINESS</small></div></div>
+<nav aria-label="Portal"><a class="active" href="#start">◈ Portal</a><a id="requests-nav" href="#requests" hidden>▤ Engagements</a><a id="workspace-link" href="/index.html" hidden>↗ Analyst workspace</a></nav>
+<div class="aside-bottom"><span class="dot"></span> Pilot environment<small>Human-reviewed reporting</small><a href="https://github.com/ardianifx/ARTEX" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></aside>
+<main id="start">
+<header><div><div class="eyebrow">ARTEX / CLIENT SECURITY</div><h1>Security, made actionable<span>.</span></h1><p>Request an authorized business security review and receive a human-reviewed remediation plan.</p></div><button id="logout" class="secondary" hidden>Sign out</button></header>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<section id="auth" class="auth-grid">
+<div class="panel intro">
+<div class="eyebrow">SECURITY REVIEW SERVICES</div><h2>Protect what matters.</h2><p>Clear recommendations, defined assessment boundaries, and a report you can share with your own team.</p>
+<ul><li>Keep control over the systems reviewed</li><li>Get prioritized recommendations</li><li>Track the progress of your enquiry</li></ul>
+<p class="small">This pilot records enquiries only. It does not perform automated testing or process payments.</p></div>
+<div class="panel"><div class="tabs"><button id="login-tab" type="button" aria-pressed="true">Sign in</button><button id="register-tab" type="button" class="secondary" aria-pressed="false">Create account</button></div>
+<form id="auth-form"><div id="organization-field" hidden><label for="organization">Organization</label><input id="organization" maxlength="120" autocomplete="organization"></div><label for="email">Email</label><input id="email" type="email" maxlength="254" autocomplete="email" required><label for="password">Password (12+ characters)</label><input id="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required><button type="submit" id="auth-submit">Sign in</button></form></div>
+</section>
+<div id="dashboard" hidden>
+<div class="greeting"><div><h2 id="greeting"></h2><p id="role-note"></p></div><button class="secondary" id="refresh">Refresh</button></div>
+<section class="panel" id="customer-request" hidden><div class="panel-heading"><div><h2>Request a service</h2><p>No charge is made. Prices are indicative and subject to a confirmed proposal.</p></div></div>
+<div id="plan-options" class="plan-grid"></div>
+<form id="request-form"><label for="scope">Requested scope and boundaries</label><textarea id="scope" maxlength="500" rows="3" required placeholder="Describe the systems you own or are explicitly authorized to have reviewed. Do not include passwords or secrets."></textarea><label class="check"><input type="checkbox" id="attested" required> I have authority to request this review. I understand that the analyst must independently verify written authorization before approval.</label><div class="actions"><button type="submit">Submit enquiry</button></div></form>
+</section>
+<section class="panel" id="requests"><div class="panel-heading"><div><h2 id="requests-title">Engagements</h2><p id="requests-subtitle">Track your enquiries and available action plans.</p></div></div><div id="request-list"></div></section>
+</div>
+<footer>ARTEX Business · Local pilot · AGPL-3.0 · <a href="https://github.com/ardianifx/ARTEX" target="_blank" rel="noopener noreferrer">Source code</a></footer>
+</main></div>
+<dialog id="review-dialog"><form id="review-form"><div class="panel-heading"><h2>Record authorization review</h2><button type="button" class="close" data-close="review-dialog" aria-label="Close">×</button></div>
+<p id="review-scope" class="private"></p><label for="reference">Written authorization reference</label><input id="reference" maxlength="300" placeholder="e.g. Signed engagement reference (no secrets)"><label class="check"><input id="verified" type="checkbox"> I independently verified written authorization, scope and report sharing.</label><p class="error dialog-error" role="alert" hidden></p><div class="actions"><button type="submit">Approve request</button><button type="button" id="decline" class="secondary">Decline request</button></div></form></dialog>
+<dialog id="publish-dialog"><form id="publish-form"><div class="panel-heading"><h2>Publish reviewed action plan</h2><button type="button" class="close" data-close="publish-dialog" aria-label="Close">×</button></div><p id="publish-scope" class="private"></p><p>Export a review package from the analyst workspace. Client and scope must match exactly. Only reviewed action fields are accepted.</p><label for="package-file">Approved JSON package</label><input id="package-file" type="file" accept=".json,application/json" required><pre id="package-preview" class="report-preview" hidden></pre><label class="check"><input type="checkbox" id="redacted" required> I reviewed all report content and removed sensitive information, raw evidence and technical exploit details.</label><p class="error dialog-error" role="alert" hidden></p><div class="actions"><button type="submit">Publish to customer</button></div></form></dialog>
+<dialog id="report-dialog"><div class="panel-heading"><h2>Remediation plan</h2><button type="button" class="close" data-close="report-dialog" aria-label="Close">×</button></div><pre id="report-content" class="report-preview"></pre><div class="actions"><button id="save-report" type="button">Download (.txt)</button></div></dialog>
+</body></html>

@@ -11,7 +11,7 @@ function renderReport(){
   try{text=reportText(buildDeliverable(metadata(),state.items));ready=true;}
   catch(e){text=e.message;}
   $('report-preview').textContent=text;
-  $('download').disabled=!ready;$('print').disabled=!ready;
+  $('download').disabled=!ready;$('print').disabled=!ready;$('package').disabled=!ready || state.sample;
 }
 function render(){
   const stats=summarize(state.items);
@@ -72,6 +72,14 @@ for(const id of ['query','severity']) $(id).addEventListener('input',render);
 $('download').addEventListener('click',()=>{
   try{const report=reportText(buildDeliverable(metadata(),state.items)),url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));
     const link=el('a');link.href=url;link.download=state.sample?'artex-demo-action-plan.txt':'artex-client-action-plan.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(error){notify(error.message,true);}
+});
+$('package').addEventListener('click',()=>{
+  try {
+    if(state.sample)throw new Error('Demonstration packages cannot be shared.');
+    const report=buildDeliverable(metadata(),state.items);
+    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+    const link=el('a');link.href=url;link.download='artex-reviewed-action-plan.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }catch(error){notify(error.message,true);}
 });
 $('print').addEventListener('click',()=>{try{buildDeliverable(metadata(),state.items);window.print();}catch(error){notify(error.message,true);}});
