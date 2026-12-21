@@ -52,3 +52,22 @@ The Python suite exercises an actual loopback HTTP server, SQLite persistence, r
 ## Commercial roadmap (not implemented)
 
 The illustrative €99 basic review, €299 audit and €149/month monitoring enquiry are not enabled payment or subscription plans. Before any public pilot: independently review security and privacy, use a production server and TLS, add secure cookies, email verification, password recovery, MFA, tenant-level analyst permissions, an audit history, durable encrypted storage, backups, retention, deletion and customer support. Verify the consent process and ensure the offering follows the license. Add payment processing only after pricing and commercial/legal review. Do not expose the existing autonomous testing engine to anonymous or self-service customers; keep it in a separate controlled analyst environment.
+
+## Vercel public preview
+
+Vercel hosts the fictional-data frontend **only**; the Python/SQLite pilot is not a serverless production backend. The build copies only the four browser assets into `dist/` and disables actual CSV imports and review package export. No customer information, local database, credentials, scanner or API is deployed.
+
+1. Import the GitHub repository into Vercel, using the business preview branch rather than the unchanged upstream `main`.
+2. Set Root Directory to `business`, Framework Preset to Other, and allow `business/vercel.json` to set the build command (`node build-vercel.mjs`) and Output Directory (`dist`).
+3. Deploy the preview. Use fictional example data only. Customer registrations, actual reports and the business portal remain local-only until a managed database, production authentication and a full security review are implemented.
+
+Validate the bundle locally:
+
+```sh
+cd business
+node build-vercel.mjs
+node --check dist/app.mjs
+python3 -m http.server 8090 --bind 127.0.0.1 --directory dist
+```
+
+The static preview is not a public subscription service or a production deployment of the pilot.
