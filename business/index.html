@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ARTEX Business | Security workspace</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><span class="brand-mark">A<span>.</span></span><div>ARTEX <small>BUSINESS</small></div></div>
+  <nav aria-label="Workspace"><a href="#overview" class="nav-link active"><span>◈</span> Overview</a><a href="#engagement"><span>▣</span> Engagement</a><a href="#findings"><span>▤</span> Findings</a><a href="#deliverable"><span>↗</span> Client report</a></nav>
+  <div class="aside-bottom"><span class="dot"></span> Local workspace <small>Data stays in this tab</small><a href="https://github.com/ardianifx/ARTEX" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">SECURITY OPERATIONS / BUSINESS WORKSPACE</div><h1>Security at a glance<span>.</span></h1><p>Turn ARTEX assessment results into a clear plan for your client.</p></div><button id="demo" class="secondary">Load demonstration</button></header>
+<div id="notice" role="status" aria-live="polite" class="notice" hidden></div>
+<section id="overview" aria-labelledby="overview-heading">
+  <h2 id="overview-heading" class="sr-only">Overview</h2>
+  <div class="cards">
+    <article><span>Imported findings</span><strong id="total">0</strong><small>Results in this workspace</small></article>
+    <article><span>High / critical</span><strong class="hot" id="priority">0</strong><small>Source assessment priority</small></article>
+    <article><span>Ready to share</span><strong class="green" id="reviewed">0</strong><small>Reviewed, with action plan</small></article>
+    <article><span>Excluded</span><strong id="excluded">0</strong><small>Duplicate, ignored, false positive</small></article>
+  </div>
+</section>
+<section class="grid" id="engagement">
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Engagement details</h2><p>Set the boundaries of the client assessment.</p></div></div>
+    <label for="client">Client or organization</label><input id="client" maxlength="120" placeholder="Acme Inc.">
+    <label for="scope">Authorized scope</label><textarea id="scope" maxlength="500" rows="2" placeholder="Systems and boundaries agreed with the client"></textarea>
+    <label class="check"><input id="authorized" type="checkbox"> I confirm that the assessment and sharing of its results are authorized.</label>
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Import ARTEX findings</h2><p>Use the Findings page → Export → CSV.</p></div></div>
+    <label class="drop" for="file"><span>↑</span><strong>Choose CSV export</strong><small>Up to 2 MB • 2,000 findings</small></label>
+    <input id="file" type="file" accept=".csv,text/csv" class="sr-only">
+    <p id="source" class="source">No file loaded. Existing results are replaced by an import.</p>
+    <p class="small">No scanning, network requests or raw traffic ingestion. Review source summaries privately before preparing a customer-safe report.</p>
+  </article>
+</section>
+<section id="findings" class="panel">
+  <div class="panel-heading"><div><h2>Remediation workspace</h2><p>Review findings, filter by priority, and write client-safe actions.</p></div><button class="secondary" id="clear">Clear workspace</button></div>
+  <div class="distribution" id="distribution" aria-label="Severity distribution"></div>
+  <div class="toolbar"><label class="search"><span class="sr-only">Search findings</span><input id="query" placeholder="Search findings…"></label><label><span class="sr-only">Severity</span><select id="severity"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="other">Other</option></select></label></div>
+  <div id="finding-list"></div>
+</section>
+<section id="deliverable" class="panel deliverable">
+  <div class="panel-heading"><div><h2>Client action plan</h2><p>Only explicitly approved titles and recommendations are included. Imported names, technical summaries, traffic IDs and task descriptions are never inserted automatically.</p></div></div>
+  <div class="report-preview" id="report-preview">Add engagement details and review a finding to preview your report.</div>
+  <div class="actions"><button id="download" disabled>Download report (.txt)</button><button id="print" class="secondary" disabled>Print / Save PDF</button></div>
+  <p class="small">Check all content for sensitive details before sharing. Reports are remediation plans, not certificates of security.</p>
+</section>
+<footer>ARTEX Business · Analyst review workspace · AGPL-3.0 · <a href="https://github.com/ardianifx/ARTEX" target="_blank" rel="noopener noreferrer">View source</a></footer>
+</main></div>
+<dialog id="detail"><form method="dialog" id="detail-form"><div class="panel-heading"><h2>Review finding</h2><button class="close" value="cancel" formnovalidate aria-label="Close">×</button></div>
+<div id="source-detail" class="private"></div>
+<label for="safe-title">Customer-safe title</label><input id="safe-title" maxlength="240" required placeholder="Describe the issue in business terms">
+<label for="recommendation">Recommendation / next steps</label><textarea id="recommendation" maxlength="1500" rows="4" required placeholder="Write the defensive action to take; omit credentials, requests and exploit steps."></textarea>
+<div class="form-grid"><div><label for="owner">Action owner</label><input id="owner" maxlength="120" placeholder="Engineering"></div><div><label for="progress">Remediation status</label><select id="progress"><option>Open</option><option>In progress</option><option>Completed (not retested)</option></select></div></div>
+<label class="check"><input type="checkbox" id="reviewed-check"> Approved for client sharing after manual review.</label>
+<p id="detail-error" role="alert" class="error"></p><div class="actions"><button type="button" id="save">Save review</button><button value="cancel" formnovalidate class="secondary">Cancel</button></div></form></dialog>
+</body></html>
